@@ -36,7 +36,8 @@ SYMBOLS = {
 POWER = {
     "system-shutdown system-shutdown-update": (12, 0.12, "power_settings_new"),
     "system-reboot system-reboot-update": (9, 0.14, "restart_alt"),
-    "system-suspend": (4, 0.22, "bedtime"),
+    "system-suspend system-suspend-uninhibited": (4, 0.22, "bedtime"),
+    "system-suspend-inhibited": (4, 0.22, "bedtime_off"),
     "system-suspend-hibernate system-hibernate": (6, 0.16, "mode_cool"),
     "system-log-out": (5, 0.14, "logout"),
     "system-lock-screen": (7, 0.14, "lock"),
@@ -68,17 +69,18 @@ FILES = {
     "text-x-script": "code",
     "text-html": "html",
     "media-optical": "album",
-    "unknown application-octet-stream application-x-zerosize application-x-trash": "draft",
+    "application-octet-stream application-x-zerosize application-x-trash": "draft",
 }
 # The system names no group for most code. Nearly all text/x-... types are code, except these.
 PROSE = "authors changelog copying credits install log markdown microdvd mpsub nfo readme ssa subviewer tex texinfo"
 CODE = "application-json application-xml application-yaml application-toml text-xml text-css text-javascript text-rust"
+# KDE also uses these for longer names that are missing here, such as "drive-harddisk-usb". So no "phone", which would
+# replace "phone-battery-low".
 DRIVES = {
     "drive-harddisk drive-harddisk-root drive-partition": "hard_drive",
     "drive-removable-media drive-removable-media-usb drive-removable-media-usb-pendrive": "usb",
     "drive-optical media-optical media-optical-audio media-optical-data media-optical-dvd media-optical-video": "album",
     "network-workgroup network-server": "lan",
-    "smartphone phone": "smartphone",
     "user-trash user-trash-full": "delete",
 }
 PARTS = ("folders", "power", "files", "drives", "messages")
@@ -175,7 +177,10 @@ def file_types():
                 kind, _, group = entry.partition(":")
                 if group in groups:
                     types[kind.replace("/", "-")] = groups[group]
-    return types | dict.fromkeys(CODE.split(), "code") | groups
+    types |= dict.fromkeys(CODE.split(), "code") | groups
+    # Without its own "audio-volume-high", KDE takes "audio-x-generic" from here before it looks for the speaker in the
+    # icons underneath. The same goes for video, image and text, so those four cannot be here.
+    return {name: sign for name, sign in types.items() if name not in ("audio-x-generic", "video-x-generic", "image-x-generic", "text-x-generic")}
 
 
 def installed():
