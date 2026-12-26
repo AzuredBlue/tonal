@@ -309,9 +309,11 @@ def apply(mode, gtk, splash, first, recolor=True):
     name = f"Expressive{mode.capitalize()}"
     commands = []
     if recolor:
+        # It reads every installed scheme, and would complain about mistakes in those of others.
+        switch = ["env", "QT_LOGGING_RULES=default.critical=false", "plasma-apply-colorscheme"]
         # Plasma ignores a scheme or theme that is already active, even when its file changed.
-        subprocess.run(["plasma-apply-colorscheme", "BreezeDark" if mode == "dark" else "BreezeLight"], stdout=subprocess.DEVNULL)
-        commands = [["plasma-apply-colorscheme", name]]
+        subprocess.run([*switch, "BreezeDark" if mode == "dark" else "BreezeLight"], stdout=subprocess.DEVNULL)
+        commands = [[*switch, name]]
     if first:
         # An accent color of the user would replace the one from the wallpaper.
         commands = [["kwriteconfig6", "--file", "kdeglobals", "--group", "General", "--key", key, "--delete"]
