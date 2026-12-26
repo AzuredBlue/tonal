@@ -28,8 +28,12 @@ Then clone it somewhere it can stay, because it runs from that folder:
 ```sh
 git clone https://github.com/AzuredBlue/kde-expressive.git
 cd kde-expressive
-./install.sh        # or: ./install.sh light
+./install.sh
 ```
+
+A menu shows the optional parts: GTK apps, cursor, splash screen and icons. Move with the arrow keys, change with Space, and press Enter to install.
+
+KDE apps, titlebars and the panel are always included. `./install.sh --yes` asks nothing and leaves your icons alone.
 
 That's all. KDE Expressive is now on, and it updates its colors on every wallpaper change, also after a restart.
 Slideshows, other activities and wallpapers that change with the time of day can take up to a minute.
@@ -38,6 +42,7 @@ Nothing runs in the background in between, except a short check every minute if 
 | To | Run |
 |---|---|
 | Update | `git pull && ./install.sh` |
+| Change your choices | `./install.sh` |
 | Switch to light or dark | `./install.sh light` or `./install.sh dark` |
 | Pause the wallpaper colors | `systemctl --user disable --now kde-expressive.path kde-expressive.timer` |
 | Resume them | `./install.sh` |
@@ -65,15 +70,22 @@ It is pale in dark mode and deep in light mode. A rim around it shows on every o
 The size is the one you set under Cursors in System Settings. To use another cursor, choose it there: updates leave it alone.
 Apps that load the cursor themselves, such as older GTK and X11 apps, show new colors after you reopen them.
 
-## Folder icons (optional)
+## Icons (optional)
+
+`./install.sh` offers them. You can also make them on their own:
 
 ```sh
-./icons.py
+./icons.py                  # on top of the icons you use now
+./icons.py Papirus-Dark     # on top of another set
+./icons.py --list           # the sets you have
 ```
 
-Folders take the wallpaper's color. All other icons still come from the ones you use, such as Papirus or Breeze.
-It only adds a small icon theme of its own, and `./uninstall.sh` removes it again.
-To use other icons underneath, choose them in System Settings and run it again. GTK apps show the folders in violet.
+Folders, files, drives, messages and the power buttons become Material icons in the wallpaper's color.
+All other icons still come from the set underneath. It can be any icon theme, and its own files stay as they are.
+
+To keep more of that set, name the parts to draw: `./icons.py --only folders power`. The others are `files`, `drives` and `messages`.
+
+It only adds a small icon theme of its own, and `./uninstall.sh` removes it again. GTK apps show these icons in violet.
 
 ## Colors for your other apps
 
@@ -116,12 +128,14 @@ Updates keep that scheme. To go back, run it with `--type expressive`.
 | `gtk/` | GTK apps |
 | `syntax_theme.py` | Kate and Konsole colors |
 | `cursors.py` | cursor |
-| `icons.py` | folder icons |
-| `material/` | Google's color library, in one file |
+| `icons.py` | folder, file and power icons |
+| `splash/` | splash screen |
+| `parts.sh` | how to take away one optional part |
+| `material/` | Google's color library, in one file, and symbols |
 
 `test/render.sh out/` draws every control in dark and light without touching your desktop.
 After a change, run `./install.sh`. For the titlebar, choose Breeze under Window Decorations first, because KWin remembers the old files.
 
 ## License
 
-BSD-2-Clause. Google's color library in `material/` and the symbols in `icons.py` are Apache-2.0.
+BSD-2-Clause. Google's color library and symbols in `material/` and `icons.py` are Apache-2.0.
