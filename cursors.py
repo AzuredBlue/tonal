@@ -19,7 +19,7 @@ THEME = "kde-expressive-cursors"
 RIM = 1.6
 CONTRAST = 9
 FRAME = 40  # milliseconds
-SIZES = (12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72)  # what Breeze offers
+SIZES = (12, 18, 20, 22, 24, 30, 36, 42, 48, 54, 60, 66, 72)  # what Breeze offers, with 20 and 22 added
 
 
 # Pieces: functions that give the SVG of a shape in a color, grown on all sides for the rim.
